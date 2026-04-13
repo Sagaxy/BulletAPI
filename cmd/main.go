@@ -1,18 +1,21 @@
 package main
 
 import (
+	"bulletAPI/internal/database"
+	"bulletAPI/internal/handler"
+
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
 
-	router := gin.Default()
+	database.Connect()
 
-  	router.GET("/ping", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "pong",
-		})
-	})
-	router.Run()
+	r := gin.Default()
+
+	r.GET("/ping", handler.Ping)
+	r.POST("/secret", handler.CreateSecret)
+	r.GET("/secret/:nickname", handler.GetSecretByNickname)
+
+	r.Run(":8080")
 }
-
